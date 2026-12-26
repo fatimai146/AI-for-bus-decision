@@ -71,7 +71,7 @@ def main():
         d.to_csv(ROOT / "outputs" / "snowflake_check.csv", index=False)
         used = query("""select sum(credits_used) as credits from table(
                         information_schema.warehouse_metering_history(dateadd('day', -2, current_date())))""")
-        print("credits used so far:", used["credits"][0])
+        print("credits posted so far (usage appears late, and adaptive warehouses are left out):", used["credits"][0])
     print(d[~d["ok"]].to_string() if not d["ok"].all() else f"all {len(d)} checks match")
     sys.exit(0 if d["ok"].all() else 1)
 
