@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: CMS public files. Parquet/CSV on DuckDB, loaded tables on Snowflake.
+    tables:
+      - name: shifts
+        description: PBJ Employee Detail, nursing and administrator job codes only.
+        config:
+          external_location: "read_parquet('../data/parquet/shifts_*.parquet')"
+      - name: provider_info
+        config:
+          external_location: "read_csv('../data/raw/provider_info.csv', all_varchar=true, header=true)"
+      - name: snf_vbp
+        config:
+          external_location: "read_csv('../data/raw/snf_vbp.csv', all_varchar=true, header=true)"
+      - name: snf_medicare_payments
+        config:
+          external_location: "read_csv('../data/raw/snf_medicare_payments.csv', all_varchar=true, header=true)"

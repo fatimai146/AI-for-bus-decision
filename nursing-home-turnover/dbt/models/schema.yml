@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: stg_facilities
+    columns:
+      - name: provnum
+        data_tests: [unique, not_null]
+  - name: stg_vbp
+    columns:
+      - name: provnum
+        data_tests: [unique, not_null]
+  - name: stg_medicare_payments
+    columns:
+      - name: provnum
+        data_tests: [unique, not_null]
+  - name: int_worker_quarters
+    description: One row per home, worker and quarter.
+    columns:
+      - name: role
+        data_tests:
+          - accepted_values: {arguments: {values: ['RN', 'LPN', 'Aide']}}
+  - name: int_spells
+    description: Employment spells, split wherever a worker has 90 or more days off.
+    columns:
+      - name: provnum
+        data_tests: [not_null]
+      - name: last_shift
+        data_tests: [not_null]
+  - name: int_new_hires
+    description: Spells whose start is a genuine hire, with censoring for spells still running.
+  - name: int_quarter_staff
+    description: Staff on the books at each quarter end, with whether they left within a year.
+  - name: cms_turnover_check
+    description: CMS turnover rebuilt from shifts, next to the figure CMS publishes.
+    columns:
+      - name: turnover
+        data_tests: [not_null]
+  - name: new_hire_survival
+    description: Kaplan-Meier share of new hires still working by day since first shift.
+  - name: facility_quarters
+    description: Home-quarter features known at quarter end, plus the outcome one year later.
