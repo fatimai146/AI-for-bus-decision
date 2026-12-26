@@ -98,11 +98,12 @@ The first run downloads about 60 GB, three files at a time, and keeps 1.7 GB. Af
 takes about three minutes on 4 cores and 16 GB of memory.
 
 To run the same models on Snowflake, set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER` and
-`SNOWFLAKE_PASSWORD`, install `dbt-snowflake` and `snowflake-connector-python[pandas]`, then:
+`SNOWFLAKE_PASSWORD`. This loads the data, builds and tests every model there, and compares the
+results with the DuckDB ones:
 
 ```bash
-python snowflake/load.py
-cd dbt && DBT_TARGET=snowflake DBT_PROFILES_DIR=. dbt build
+pip install -r requirements-snowflake.txt
+./snowflake/run.sh
 ```
 
 ## What is here
@@ -111,7 +112,7 @@ cd dbt && DBT_TARGET=snowflake DBT_PROFILES_DIR=. dbt build
 |---|---|
 | `dbt/` | Data model: 14 models and 15 data tests, including the match with CMS |
 | `src/` | Download, forecast, Medicare payment model, figures, dashboard tables |
-| `snowflake/` | Snowflake setup and load script |
+| `snowflake/` | Snowflake setup, load script and comparison with the DuckDB results |
 | `outputs/tableau/` | Dashboard tables, including the forecast for each home to June 2027 |
 | `docs/methodology.md` | Definitions, forecast design and data problems found |
 
