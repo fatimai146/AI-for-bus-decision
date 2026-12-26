@@ -1,7 +1,9 @@
 -- One-time setup for a Snowflake trial account. An extra-small warehouse that sleeps after a minute
--- idle keeps the whole project inside the free trial credit.
+-- idle keeps the whole project inside the free trial credit. The type is named because some accounts
+-- default to ADAPTIVE, which ignores the size limit, with query acceleration (billed separately) on.
 create warehouse if not exists TURNOVER_WH
-    warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true initially_suspended = true;
+    warehouse_type = 'STANDARD' warehouse_size = 'XSMALL' auto_suspend = 60 auto_resume = true
+    initially_suspended = true enable_query_acceleration = false;
 create database if not exists NURSING_HOMES;
 create schema if not exists NURSING_HOMES.RAW;
 create schema if not exists NURSING_HOMES.ANALYTICS;

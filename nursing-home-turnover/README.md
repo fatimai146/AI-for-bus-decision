@@ -5,9 +5,10 @@ many leave, but not when they leave, or which homes will lose the most staff nex
 answers both from 892 million shift records: every shift reported by nurses and aides at about
 15,000 US nursing homes, January 2022 to June 2026.
 
-**Tools used:** dbt and DuckDB (SQL) for the data model, Python (pandas, scikit-learn, matplotlib)
-for the forecast and payment model. A Snowflake target and load script are included. The SQL has been
-checked against Snowflake's syntax but **has not been run on Snowflake yet**.
+**Tools used:** dbt with Snowflake and DuckDB (SQL) for the data model, Python (pandas, scikit-learn,
+matplotlib) for the forecast and payment model. The same dbt project runs on both databases. On
+Snowflake it loaded 909 million raw rows, passed all 15 data tests and
+[matched the DuckDB results](docs/snowflake_run.md) on all 54 checks. The Python steps read from DuckDB.
 
 ## Key findings
 
@@ -98,11 +99,12 @@ The first run downloads about 60 GB, three files at a time, and keeps 1.7 GB. Af
 takes about three minutes on 4 cores and 16 GB of memory.
 
 To run the same models on Snowflake, set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER` and
-`SNOWFLAKE_PASSWORD`, install `dbt-snowflake` and `snowflake-connector-python[pandas]`, then:
+`SNOWFLAKE_PASSWORD`. This loads the data, builds and tests every model there, and compares the
+results with the DuckDB ones:
 
 ```bash
-python snowflake/load.py
-cd dbt && DBT_TARGET=snowflake DBT_PROFILES_DIR=. dbt build
+pip install -r requirements-snowflake.txt
+./snowflake/run.sh
 ```
 
 ## What is here
@@ -111,8 +113,9 @@ cd dbt && DBT_TARGET=snowflake DBT_PROFILES_DIR=. dbt build
 |---|---|
 | `dbt/` | Data model: 14 models and 15 data tests, including the match with CMS |
 | `src/` | Download, forecast, Medicare payment model, figures, dashboard tables |
-| `snowflake/` | Snowflake setup and load script |
+| `snowflake/` | Snowflake setup, load script and comparison with the DuckDB results |
 | `outputs/tableau/` | Dashboard tables, including the forecast for each home to June 2027 |
+| `docs/snowflake_run.md` | Record of the Snowflake run: rows, run times, tests and comparison |
 | `docs/methodology.md` | Definitions, forecast design and data problems found |
 
 **Data:** CMS Payroll-Based Journal Employee Detail, Care Compare Provider Information (December 2026

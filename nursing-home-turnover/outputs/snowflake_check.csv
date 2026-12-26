@@ -1,0 +1,55 @@
+check,duckdb,snowflake,ok
+"still working: All starts, Agency, Aide, day 30",0.3027,0.3027142049169134,True
+"still working: All starts, Agency, Aide, day 90",0.1267,0.12670454221955021,True
+"still working: All starts, Agency, Aide, day 365",0.0144,0.014421173147880698,True
+"still working: All starts, Employee, Aide, day 30",0.6757,0.6756926729500019,True
+"still working: All starts, Employee, Aide, day 90",0.4711,0.4710898699600303,True
+"still working: All starts, Employee, Aide, day 365",0.2036,0.20355174434057516,True
+"still working: All starts, Agency, All, day 30",0.3096,0.30957695155648807,True
+"still working: All starts, Agency, All, day 90",0.1333,0.1333376474317952,True
+"still working: All starts, Agency, All, day 365",0.0169,0.016881047069327255,True
+"still working: All starts, Employee, All, day 30",0.6783,0.6782658420702844,True
+"still working: All starts, Employee, All, day 90",0.4801,0.48012567111392235,True
+"still working: All starts, Employee, All, day 365",0.214,0.21399407351864932,True
+"still working: All starts, Agency, LPN, day 30",0.3155,0.315491238532148,True
+"still working: All starts, Agency, LPN, day 90",0.1398,0.139843286131183,True
+"still working: All starts, Agency, LPN, day 365",0.0187,0.018678761655704344,True
+"still working: All starts, Employee, LPN, day 30",0.6729,0.6729316756455271,True
+"still working: All starts, Employee, LPN, day 90",0.4883,0.48831981472212965,True
+"still working: All starts, Employee, LPN, day 365",0.2303,0.2303104654810706,True
+"still working: All starts, Agency, RN, day 30",0.3332,0.3331801832124995,True
+"still working: All starts, Agency, RN, day 90",0.1543,0.15432874056915324,True
+"still working: All starts, Agency, RN, day 365",0.0261,0.02613769040833049,True
+"still working: All starts, Employee, RN, day 30",0.6974,0.6974333858529047,True
+"still working: All starts, Employee, RN, day 90",0.5107,0.5107010721653251,True
+"still working: All starts, Employee, RN, day 365",0.2399,0.23990573449593194,True
+"still working: Regular, Agency, Aide, day 30",0.6646,0.6646374690559989,True
+"still working: Regular, Agency, Aide, day 90",0.3244,0.32441247830254794,True
+"still working: Regular, Agency, Aide, day 365",0.0582,0.05819680805666189,True
+"still working: Regular, Employee, Aide, day 30",0.8386,0.8386353602586684,True
+"still working: Regular, Employee, Aide, day 90",0.6004,0.6004184869592398,True
+"still working: Regular, Employee, Aide, day 365",0.2667,0.2666667912642347,True
+"still working: Regular, Agency, All, day 30",0.6779,0.6779251712947638,True
+"still working: Regular, Agency, All, day 90",0.3387,0.33867521202750606,True
+"still working: Regular, Agency, All, day 365",0.0648,0.06484337774591346,True
+"still working: Regular, Employee, All, day 30",0.843,0.8430058437383922,True
+"still working: Regular, Employee, All, day 90",0.6159,0.615928227913036,True
+"still working: Regular, Employee, All, day 365",0.2843,0.28432653010686476,True
+"still working: Regular, Agency, LPN, day 30",0.6917,0.6917348473163436,True
+"still working: Regular, Agency, LPN, day 90",0.3505,0.3505102710493327,True
+"still working: Regular, Agency, LPN, day 365",0.0664,0.06643299959135716,True
+"still working: Regular, Employee, LPN, day 30",0.848,0.8479638489514478,True
+"still working: Regular, Employee, LPN, day 90",0.6425,0.6424883148054888,True
+"still working: Regular, Employee, LPN, day 365",0.3182,0.31817524718899354,True
+"still working: Regular, Agency, RN, day 30",0.7149,0.714923854082218,True
+"still working: Regular, Agency, RN, day 90",0.3848,0.38482281239422145,True
+"still working: Regular, Agency, RN, day 365",0.0951,0.0951266422106225,True
+"still working: Regular, Employee, RN, day 30",0.858,0.8579646776796663,True
+"still working: Regular, Employee, RN, day 90",0.6565,0.6565182201590681,True
+"still working: Regular, Employee, RN, day 365",0.3254,0.32540830091121864,True
+departures 2024-2025,1025302.0,1025302.0,True
+home-quarters: homes,225886.0,225886.0,True
+home-quarters: staff,13560886.0,13560886.0,True
+homes matching CMS exactly: care_compare_nov_2026,0.905045,0.905045,True
+homes matching CMS exactly: vbp_fy2023_baseline,0.921036,0.921036,True
+homes matching CMS exactly: vbp_fy2025,0.911847,0.911847,True
